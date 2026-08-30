@@ -10,6 +10,11 @@ source "https://rubygems.org"
 # Happy Jekylling!
 gem "jekyll", "~> 3.8.3"
 
+# Pinned newer than the version jekyll's dependency chain would otherwise resolve to (1.9.25):
+# that old ffi fails to compile its native extension under recent Xcode/Clang
+# (-Wincompatible-function-pointer-types promoted to an error).
+gem "ffi", "~> 1.16.3"
+
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.0"
 
@@ -20,6 +25,7 @@ gem "minima", "~> 2.0"
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.6"
+  gem "jekyll-seo-tag"
   # gem "jekyll-polyglot", "~>1.3.0"
   # gem 'jekyll-coffeescript'
 end
