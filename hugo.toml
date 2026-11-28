@@ -1,0 +1,31 @@
+baseURL = "https://selenide.org/"
+title = "Selenide"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+disableKinds = ["taxonomy", "term"]
+
+[taxonomies]
+
+[params]
+  current_version = "5.18.1"
+  twitter_username = "selenide"
+  github_username = "selenide/selenide"
+  google_analytics = ""
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    weight = 1
+  [languages.ru]
+    label = "Русский"
+    locale = "ru-RU"
+    weight = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]

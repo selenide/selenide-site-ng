@@ -1,0 +1,113 @@
+<ul class="social-media-list">
+	{{- with .Site.Params.dribbble_username }}
+		<li>
+			<a href="https://dribbble.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-dribbble">
+					<use xlink:href="/img/sprite.svg#dribbble"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.facebook_username }}
+		<li>
+			<a href="https://www.facebook.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-facebook">
+					<use xlink:href="/img/sprite.svg#facebook"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.flickr_username }}
+		<li>
+			<a href="https://www.flickr.com/photos/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-flickr">
+					<use xlink:href="/img/sprite.svg#flickr"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.github_username }}
+		<li>
+			<a href="https://github.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-github">
+					<use xlink:href="/img/sprite.svg#github"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.instagram_username }}
+		<li>
+			<a href="https://instagram.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-instagram">
+					<use xlink:href="/img/sprite.svg#instagram"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.linkedin_username }}
+		<li>
+			<a href="https://www.linkedin.com/in/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-linkedin">
+					<use xlink:href="/img/sprite.svg#linkedin"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.pinterest_username }}
+		<li>
+			<a href="https://www.pinterest.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-pinterest">
+					<use xlink:href="/img/sprite.svg#pinterest"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- range .Site.Params.mastodon }}
+		{{- if and .username .instance }}
+		<li>
+			<a href="https://{{ .instance }}/@{{ .username }}" title="{{ .username }}">
+				<svg class="icon icon-mastodon">
+					<use xlink:href="/img/sprite.svg#mastodon"></use>
+				</svg>
+			</a>
+		</li>
+		{{- end }}
+	{{- end }}
+	{{- with .Site.Params.twitter_username }}
+		<li>
+			<a href="https://www.twitter.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-twitter">
+					<use xlink:href="/img/sprite.svg#twitter"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.youtube_username }}
+		<li>
+			<a href="https://youtube.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-youtube">
+					<use xlink:href="/img/sprite.svg#youtube"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.googleplus_username }}
+		<li>
+			<a href="https://plus.google.com/{{ . }}" title="{{ . }}">
+				<svg class="icon icon-googleplus">
+					<use xlink:href="/img/sprite.svg#googleplus"></use>
+				</svg>
+			</a>
+		</li>
+	{{- end }}
+	{{- with .Site.Params.rss }}
+	{{- $feed := $.Site.Home.OutputFormats.Get "RSS" }}
+	<li>
+		<a href="{{ with $feed }}{{ .Permalink }}{{ end }}" title="{{ . }}">
+			<svg class="icon icon-rss">
+				<use xlink:href="/img/sprite.svg#rss"></use>
+			</svg>
+		</a>
+	</li>
+	{{- end }}
+</ul>

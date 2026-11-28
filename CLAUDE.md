@@ -4,63 +4,62 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The Jekyll source for https://selenide.org (project site for the Selenide Java testing library). This repo's default/main branch is `gh-pages`, and GitHub Pages builds and serves it directly — there is no separate CI build/deploy pipeline.
+The Hugo source for https://selenide.org (project site for the Selenide Java testing library). The `gh-pages` branch holds the Hugo source; a GitHub Actions workflow (`.github/workflows/hugo.yml`) builds the site with Hugo and deploys it via `actions/deploy-pages` on every push to `gh-pages`. GitHub Pages does not build Hugo natively (unlike Jekyll), so this workflow is required — repo Settings → Pages → Source must be set to "GitHub Actions".
 
 ## Commands
 
-Serve the site locally with Jekyll (Ruby/Bundler required):
+Serve the site locally with Hugo (extended, v0.165+ — required for the Sass asset pipeline):
 
 ```sh
 ./start.sh
 # equivalent to:
-bundle exec jekyll serve --future --incremental --safe --strict_front_matter --limit_posts 15000 --open-url --port=4003
+hugo server --buildDrafts --disableFastRender --port=4003 --openBrowser
 ```
 
-First-time setup: `bundle install`.
-
-Dev-mode variants (baseurl `""` instead of `/selenide-site-ng/`, useful when testing locally), documented as comments in `_config_dev.yml`:
+Build the production site (output goes to `public/`):
 
 ```sh
-bundle exec jekyll serve --config _config.yml,_config_dev.yml --livereload
-bundle exec jekyll serve --config _config.yml,_config_dev.yml --drafts --livereload
+hugo --minify
 ```
 
 There is no test suite and no linter configured for this repo.
 
 ### Node/Gulp asset tooling (`util_node_js/`)
 
-A secondary, largely legacy Gulp setup lives in `util_node_js/` (separate `package.json`, excluded from Jekyll processing via `_config.yml`'s `exclude`). It provides SVG sprite generation and a browser-sync dev server:
+A secondary, largely legacy Gulp setup lives in `util_node_js/` (separate `package.json`, untouched by the Hugo build). It provides SVG sprite generation and a browser-sync dev server:
 
 ```sh
 cd util_node_js && npm install
 npx gulp            # default task: builds the SVG sprite (server task is commented out)
 npx gulp sprite:svg
-npx gulp server      # browser-sync over the built _site
+npx gulp server      # browser-sync over the built public/
 ```
 
 ## Localization architecture
 
-The site is bilingual (English/Russian) via a **hand-rolled scheme, not a plugin** — `jekyll-polyglot` is explicitly commented out in `_config.yml`. Understanding this is necessary before touching any page or layout:
+The site is bilingual (English/Russian) via **Hugo's native multilingual support**, configured in `hugo.toml`:
 
-- Content pages live in per-language directories: `en/*.en.{html,md}` and `ru/*.ru.{html,md}`.
-- Each page's front matter sets `lang: en` / `lang: ru`, an explicit `permalink: /en/...` or `/ru/...`, and a `menu_order` used to sort nav items (default `menu_order: 100`, set in `_config.yml`'s `defaults`).
-- `site.languages: ["en", "ru"]` and `site.default_lang: "en"` in `_config.yml` drive the language switcher in `_includes/header.html`, which builds links by string-replacing the current language prefix in `page.url`.
-- `_layouts/default.html` sets `<html lang="{{ page.lang | default: site.lang | default: "en" }}">`.
-- `_includes/header.html` builds the nav menu from `site.pages | sort: "menu_order"`, filtering to pages whose `lang` matches `page.lang` and that aren't flagged `exclude_from_nav: true`.
-- Because there's no polyglot plugin, EN and RU content must be kept in sync manually page-by-page — when editing copy on one language's page, check whether the other language's equivalent page needs the same change (see commit history: "start syncing EN and RU texts").
-- `js`, `img`, `css` are listed in `exclude_from_localization` (currently unused by any plugin, but signals intent that these are shared, non-localized assets).
+- `defaultContentLanguage = "en"` and `defaultContentLanguageInSubdir = true` — both languages are served under a prefix (`/en/...`, `/ru/...`); there is no bare-root homepage. Hugo automatically emits a redirect at `/` to `/en/` (an alias of the default-language home page) — no explicit content or template is needed for that.
+- Content lives in a single flat `content/` directory, translated by filename suffix: `product.en.md` / `product.ru.md`, `quick-start.en.md` / `quick-start.ru.md`, etc. The home page for each language is `content/_index.en.md` / `content/_index.ru.md`.
+- Because content pages are `.md` files containing raw HTML blocks, `markup.goldmark.renderer.unsafe = true` is set in `hugo.toml` so that HTML passes through unescaped. Fenced code blocks (` ```java `) are highlighted natively via Hugo's Chroma highlighter — no shortcode needed.
+- Site-wide values (current Selenide version, social usernames) live under `[params]` in `hugo.toml` and are read in content via the built-in `{{< param "current_version" >}}` shortcode, or in templates via `.Site.Params.*`.
+- Internal links between pages use the `{{< ref "quick-start" >}}` shortcode (by base filename, without language suffix) rather than hardcoded paths — Hugo resolves it to the current page's own language and fails the build if the target doesn't exist, so links can't silently point to the wrong language.
+- The nav menu is driven by per-page front matter (`menu: { main: { weight: N } }`), scoped automatically per language by Hugo; pages that shouldn't appear in the nav simply omit the `menu` field.
+- The language switcher (in `layouts/partials/header.html`) uses Hugo's `.AllTranslations` / `.Language.Lang`, not string manipulation of the URL.
+- EN and RU content must still be kept in sync manually page-by-page — Hugo's multilingual support removes the plumbing, not the translation work.
 
 ## Layout/include structure
 
-- `_layouts/default.html` is the base layout: includes `favicons.html`, `head.html`, `header.html`, renders `{{ content }}`, then `footer.html`, then loads vendor JS (jQuery, particles.js, scrollreveal, slick) followed by `js/script.js`.
-- `_layouts/page.html` and `_layouts/home.html` build on top of `default` for simpler content pages vs. the homepage.
-- `_includes/lib/` holds smaller reusable snippets (e.g. SVG icon helper).
-- Styles are Sass under `_sass/`, aggregated through `css/main.scss` (Jekyll's built-in Sass processing — no separate Sass build step needed for the site itself).
-- Static assets: `img/` (photos/illustrations), `svg-icons/` (raw icons, source for the Gulp-built sprite in `img/sprite.svg`), `logo/` (brand assets, excluded from Jekyll processing).
+- `layouts/_default/baseof.html` is the base template: includes `partials/favicons.html` and `partials/head.html`, renders `{{ block "main" . }}`, then `partials/header.html` and `partials/footer.html`, followed by vendor JS (jQuery, particles.js, scrollreveal, slick) and `/js/script.js`.
+- `layouts/_default/single.html` and `layouts/index.html` are the plain container-wrapped templates (used directly, or as the home page template). `layouts/_default/page.html` adds an article/post-title wrapper — selected via front matter `layout: page` (used by the still-stub Contribute/Developer Guide pages).
+- `layouts/404.html` is the per-language 404 template; `static/404.html` is a hand-written root-level fallback (GitHub Pages needs a 404 at the site root, and Hugo's multilingual 404s only generate under `/en/404.html` / `/ru/404.html`).
+- `layouts/partials/` holds all the smaller reusable snippets (head, header, footer, favicons, social links, google analytics, the inline logo SVG). `layouts/shortcodes/social.html` wraps `partials/social.html` for the couple of places social links are embedded inline in content.
+- Styles are Sass under `assets/scss/`, compiled through Hugo Pipes (`resources.Get "scss/main.scss" | css.Sass | ...` in `partials/head.html`) — no separate Ruby/Sass toolchain.
+- Static assets live under `static/` and are copied to the site root as-is: `img/`, `svg-icons/` (raw icons, source for the Gulp-built sprite in `static/img/sprite.svg`), `logo/`, `js/`, `css/vendor/`, favicons, etc.
 
 ## Front matter conventions
 
-- `layout`: `default`, `page`, `home`, or `post`.
-- `permalink`: always set explicitly for localized pages (e.g. `/en/quick-start/`).
-- `lang`: `en` or `ru` — required for nav/lang-switch logic to work correctly.
-- `menu_order`: integer controlling nav ordering; omit only for pages that shouldn't appear in the main nav (pair with `exclude_from_nav: true`).
+- `title`: required on every content page.
+- `menu.main.weight`: controls nav ordering; omit entirely for pages that shouldn't appear in the main nav (e.g. the home page).
+- `layout: page`: only set on pages that need the article/post-title wrapper instead of the plain container (`layouts/_default/page.html` vs `layouts/_default/single.html`).
+- No `permalink` or `lang` front matter is needed — Hugo derives both from the file's location/suffix and the multilingual config.

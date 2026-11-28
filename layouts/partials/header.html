@@ -1,0 +1,48 @@
+<header id="header" class="header" role="banner">
+	<div class="container">
+		<div class="row">
+			<div class="header-left col-xs-2">
+				<a class="logo" rel="author" href="{{ .Site.Home.Permalink }}">
+					{{ partial "selenide-logo.html" . }}
+				</a>
+			</div>
+
+			<div class="header-right col-xs-10">
+
+				{{- with .Site.Menus.main -}}
+					<nav class="header_menu">
+						<ul class="header_menu-list">
+							{{- range . -}}
+								<li class="header_menu-item">
+									<a href="{{ .URL }}" class="header_menu-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a>
+								</li>
+							{{- end -}}
+						</ul>
+					</nav>
+				{{- end -}}
+
+				<div class="lang_switch-wrapper">
+					<div class="lang_switch">
+						<div class="lang_switch-current">
+							<img class="lang_switch-image" src="/img/flag-{{ .Language.Lang }}.svg" title="{{ .Language.Lang }}" alt="{{ .Language.Lang }}">
+						</div>
+						<div class="lang_switch-dropdown">
+							{{- range .AllTranslations -}}
+								{{- if ne .Language.Lang $.Language.Lang -}}
+									<a class="lang_switch-dropdown-item" href="{{ .Permalink }}">
+										<img class="lang_switch-image" src="/img/flag-{{ .Language.Lang }}.svg" title="{{ .Language.Lang }}" alt="{{ .Language.Lang }}">
+									</a>
+								{{- end -}}
+							{{- end -}}
+						</div>
+					</div>
+				</div>
+
+				<button class="toggle-menu-button">
+					<span></span>
+				</button>
+			</div>
+
+		</div>
+	</div>
+</header>

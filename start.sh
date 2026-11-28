@@ -1,1 +1,1 @@
-bundle exec jekyll serve --future  --port=4004
+hugo server --buildDrafts --disableFastRender --port=4003 --openBrowser

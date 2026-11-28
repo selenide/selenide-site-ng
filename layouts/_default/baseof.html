@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+
+	{{- partial "favicons.html" . -}}
+	{{- partial "head.html" . -}}
+
+	<body>
+
+		{{- partial "header.html" . -}}
+
+		<main class="page-content" aria-label="Content">
+			<div class="container">
+				{{ block "main" . }}{{ end }}
+			</div>
+		</main>
+
+		{{- partial "footer.html" . -}}
+
+	<script src="/js/vendor/jquery-3.3.1.min.js"></script>
+	<script src="/js/vendor/particles.min.js"></script>
+	<script src="/js/vendor/scrollreveal.min.js"></script>
+	<script type="text/javascript" src="/js/vendor/slick.min.js"></script>
+	<script type="text/javascript" src="/js/script.js"></script>
+	</body>
+
+</html>
