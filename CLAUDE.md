@@ -8,7 +8,7 @@ The Hugo source for https://selenide.org (project site for the Selenide Java tes
 
 ## Commands
 
-Serve the site locally with Hugo (extended, v0.165+ — required for the Sass asset pipeline):
+Serve the site locally with Hugo (v0.165+; no Sass or other external tools needed):
 
 ```sh
 ./start.sh
@@ -22,18 +22,7 @@ Build the production site (output goes to `public/`):
 hugo --minify
 ```
 
-There is no test suite and no linter configured for this repo.
-
-### Node/Gulp asset tooling (`util_node_js/`)
-
-A secondary, largely legacy Gulp setup lives in `util_node_js/` (separate `package.json`, untouched by the Hugo build). It provides SVG sprite generation and a browser-sync dev server:
-
-```sh
-cd util_node_js && npm install
-npx gulp            # default task: builds the SVG sprite (server task is commented out)
-npx gulp sprite:svg
-npx gulp server      # browser-sync over the built public/
-```
+There is no test suite and no linter configured for this repo. The only build tool is `hugo` itself — there is no Node, Gulp, Sass or Ruby toolchain.
 
 ## Localization architecture
 
@@ -54,8 +43,9 @@ The site is bilingual (English/Russian) via **Hugo's native multilingual support
 - `layouts/_default/single.html` and `layouts/index.html` are the plain container-wrapped templates (used directly, or as the home page template). `layouts/_default/page.html` adds an article/post-title wrapper — selected via front matter `layout: page` (used by the still-stub Contribute/Developer Guide pages).
 - `layouts/404.html` is the per-language 404 template; `static/404.html` is a hand-written root-level fallback (GitHub Pages needs a 404 at the site root, and Hugo's multilingual 404s only generate under `/en/404.html` / `/ru/404.html`).
 - `layouts/partials/` holds all the smaller reusable snippets (head, header, footer, favicons, social links, google analytics, the inline logo SVG). `layouts/shortcodes/social.html` wraps `partials/social.html` for the couple of places social links are embedded inline in content.
-- Styles are Sass under `assets/scss/`, compiled through Hugo Pipes (`resources.Get "scss/main.scss" | css.Sass | ...` in `partials/head.html`) — no separate Ruby/Sass toolchain.
-- Static assets live under `static/` and are copied to the site root as-is: `img/`, `svg-icons/` (raw icons, source for the Gulp-built sprite in `static/img/sprite.svg`), `logo/`, `js/`, `css/vendor/`, favicons, etc.
+- Icons come from the SVG sprite `static/img/sprite.svg` (one `<symbol id="...">` per icon, referenced as `<use xlink:href="/img/sprite.svg#github">`). It is a hand-maintained file — to add an icon, paste a new `<symbol>` into it; sizing classes `.icon` / `.icon-<id>` are in `main.css`.
+- Styles are a single plain CSS file, `assets/css/main.css`, minified and fingerprinted through Hugo Pipes (`resources.Get "css/main.css" | resources.Minify | resources.Fingerprint` in `partials/head.html`). There is deliberately no Sass/preprocessor: the file was compiled once from the old Sass sources (see git history of `assets/scss/`) and is now edited directly. Use native CSS features (custom properties, nesting) rather than reintroducing Sass.
+- Static assets live under `static/` and are copied to the site root as-is: `img/`, `logo/`, `js/`, `css/vendor/`, favicons, etc.
 
 ## Front matter conventions
 

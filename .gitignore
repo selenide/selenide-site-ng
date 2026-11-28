@@ -1,9 +1,6 @@
 public
 resources
 .hugo_build.lock
-util_node_js/node_modules
-util_node_js/source/bower
-util_node_js/build
 
 # stale Jekyll build artifacts, safe to delete manually
 _site

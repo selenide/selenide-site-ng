@@ -10,7 +10,7 @@
   <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
   {{ end }}
 
-  {{ $css := resources.Get "scss/main.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
+  {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
   {{- if and (eq hugo.Environment "production") .Site.Params.google_analytics -}}
