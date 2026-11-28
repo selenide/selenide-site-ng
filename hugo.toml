@@ -1,4 +1,8 @@
 baseURL = "https://selenide.org/"
+# Rewrite root-relative URLs ("/img/x.svg") in rendered HTML to page-relative ones, so the site
+# works under any subpath (e.g. https://selenide.org/selenide-site-ng/). Templates must therefore
+# not use .RelPermalink (it already contains the subpath and would get it twice); use .Permalink.
+relativeURLs = true
 title = "Selenide"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true

@@ -11,7 +11,7 @@
   {{ end }}
 
   {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}">
 
   {{- if and (eq hugo.Environment "production") .Site.Params.google_analytics -}}
     {{- partial "google-analytics.html" . -}}
