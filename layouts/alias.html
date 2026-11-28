@@ -1,0 +1,27 @@
+{{- /*
+  Redirect page Hugo emits for aliases — notably the site root, which redirects to the
+  default-language home page. If the visitor last viewed the site in another language
+  (remembered by static/js/selenide.js), go to that translation instead.
+*/ -}}
+{{- $targets := dict -}}
+{{- with .Page -}}
+  {{- range .AllTranslations -}}
+    {{- $targets = merge $targets (dict .Language.Lang .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <title>{{ .Permalink }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta charset="utf-8">
+  <script>
+    try {
+      var targets = {{ $targets }};
+      var target = targets[localStorage.getItem('language')];
+      if (target) window.location.replace(target);
+    } catch (e) {}
+  </script>
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+</html>

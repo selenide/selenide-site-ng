@@ -5,30 +5,23 @@
     const trailingSlashes = /\/{2,}$/
     const pathWithoutSlashes = path.match(trailingSlashes) && path.replace(trailingSlashes, '/')
     if (pathWithoutSlashes) {
-      window.location = pathWithoutSlashes
+      window.location.replace(pathWithoutSlashes)
     }
     return pathWithoutSlashes
   }
 
+  // Remember the language of the page being viewed (from <html lang>, so it works under any
+  // subpath). The root redirect page (layouts/alias.html) uses it to pick en/ or ru/.
   function rememberLanguage() {
-    const regex = /^\/(en|ru)\//
-    const languageFromPath = path.match(regex) && path.replace(regex, "$1")
-    if (languageFromPath) {
-      localStorage.setItem('language', languageFromPath)
-    }
-    return languageFromPath
-  }
-
-  function redirectToLanguage() {
-    const language = localStorage.getItem('language') || 'en'
+    const language = document.documentElement.lang
     if (language === 'en' || language === 'ru') {
-      window.location = '/' + language + path
-    }
-    else {
-      localStorage.removeItem('language')
-      window.location = '/' + 'en' + path
+      try {
+        localStorage.setItem('language', language)
+      } catch (e) {
+        // storage unavailable (private mode etc.) — nothing to remember
+      }
     }
   }
 
-  truncateTrailingSlashes() || rememberLanguage() || redirectToLanguage()
+  truncateTrailingSlashes() || rememberLanguage()
 }())
