@@ -8,7 +8,7 @@ The Hugo source for https://selenide.org (project site for the Selenide Java tes
 
 ## Commands
 
-Serve the site locally with Hugo (v0.165+; no Sass or other external tools needed):
+Serve the site locally with Hugo (v0.170+, the version CI uses — see `HUGO_VERSION` in `.github/workflows/hugo.yml`; no Sass or other external tools needed):
 
 ```sh
 ./start.sh
