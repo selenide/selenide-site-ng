@@ -211,3 +211,11 @@ if($('#js_hero_bg').length){
 	});
 	update();
 })();
+
+/* Language switcher: keep the #anchor, so /en/faq.html#settings opens /ru/faq.html#settings */
+document.addEventListener('click', function(event) {
+	var link = event.target.closest && event.target.closest('.lang_switch-dropdown-item');
+	if (link && location.hash) {
+		link.href = link.href.split('#')[0] + location.hash;
+	}
+});
