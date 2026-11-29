@@ -13,7 +13,7 @@
 					{{- range .Site.Menus.main }}
 						<li><a href="{{ with .Page }}{{ .Permalink }}{{ else }}{{ .URL | absURL }}{{ end }}">{{ .Name }}</a></li>
 					{{- end }}
-					<li><a href="{{ if $ru }}https://ru.selenide.org/users.html{{ else }}https://selenide.org/users.html{{ end }}">{{ T "footer_users" }}</a></li>
+					{{ with site.GetPage "/users" }}<li><a href="{{ .Permalink }}">{{ T "footer_users" }}</a></li>{{ end }}
 				</ul>
 			</div>
 

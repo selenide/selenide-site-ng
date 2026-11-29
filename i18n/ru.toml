@@ -40,3 +40,27 @@ other = "Не нашли ответ?"
 other = "Спросите сообщество, мы отвечаем быстро:"
 [docs_help_issues]
 other = "Сообщить о проблеме"
+[blog_label]
+other = "Блог"
+[blog_rss]
+other = "Подписаться через RSS"
+[blog_newer]
+other = "Новее"
+[blog_older]
+other = "Старше"
+[blog_support_title]
+other = "Нравится Selenide?"
+[blog_support_text]
+other = "Поддержите проект и следите за новостями:"
+[blog_all_posts]
+other = "Все посты"
+[users_eyebrow]
+other = "Пользователи"
+[users_all]
+other = "все"
+[users_tell_us_title]
+other = "Сообщи о себе!"
+[users_want_logo]
+other = "Хотите увидеть здесь и свой логотип?"
+[users_really_want]
+other = "Нам чертовски интересно узнать про вас: что пробовали, что получилось, какие встретили проблемы."

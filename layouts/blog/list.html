@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div class="hero hero-page hero-docs">
+<div class="container">
+<p class="eyebrow eyebrow-light">{{ T "blog_label" }}</p>
+<h1 class="hero-header">{{ .Params.header | default .Title }}</h1>
+{{- with .Description }}<p class="hero-lead">{{ . }}</p>{{ end }}
+<p class="mt-2">{{ with site.Home.OutputFormats.Get "rss" }}<a class="link-arrow link-arrow-light" href="{{ .Permalink }}">{{ T "blog_rss" }} &rarr;</a>{{ end }}</p>
+</div>
+</div>
+
+<div class="blog-list">
+{{- range .Pages.GroupByDate "2006" }}
+<section class="blog-year">
+<h2 class="blog-year-title">{{ .Key }}</h2>
+<ul>
+{{- range .Pages }}
+<li>
+<a href="{{ .Permalink }}">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time>
+<span class="blog-item-text">
+<strong>{{ .Title }}</strong>
+{{- with .Params.headerText }}<span>{{ . | replaceRE "<br\\s*/?>" " " | plainify }}</span>{{ end }}
+</span>
+</a>
+</li>
+{{- end }}
+</ul>
+</section>
+{{- end }}
+</div>
+{{ end }}

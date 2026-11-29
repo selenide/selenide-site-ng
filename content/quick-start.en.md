@@ -1,4 +1,5 @@
 ---
+url: quick-start.html
 title: Quick Start
 description: "Write and run your first Selenide UI test in Java in five minutes: add one dependency, write four lines, run with Gradle, Maven or your IDE."
 menu:

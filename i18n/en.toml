@@ -40,3 +40,27 @@ other = "Didn't find the answer?"
 other = "Ask the community, we answer fast:"
 [docs_help_issues]
 other = "Report an issue"
+[blog_label]
+other = "Blog"
+[blog_rss]
+other = "Subscribe via RSS"
+[blog_newer]
+other = "Newer"
+[blog_older]
+other = "Older"
+[blog_support_title]
+other = "Like Selenide?"
+[blog_support_text]
+other = "Support it, and follow the news:"
+[blog_all_posts]
+other = "All posts"
+[users_eyebrow]
+other = "Users"
+[users_all]
+other = "all"
+[users_tell_us_title]
+other = "Tell us about yourself!"
+[users_want_logo]
+other = "Want to see your logo on this page?"
+[users_really_want]
+other = "We really want to know more about you: what you tried, what worked, what failed."

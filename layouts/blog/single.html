@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="hero hero-page hero-docs hero-post">
+<div class="container">
+<p class="eyebrow eyebrow-light"><a href="{{ .Parent.Permalink }}">{{ T "blog_label" }}</a> &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+<h1 class="hero-header">{{ .Title }}</h1>
+{{- with .Params.headerText }}<p class="hero-lead">{{ . | safeHTML }}</p>{{ end }}
+</div>
+</div>
+
+<article class="docs-content blog-content">
+{{ .Content }}
+
+<nav class="post-nav">
+{{- with .NextInSection }}<a class="post-nav-link" href="{{ .Permalink }}"><span>&larr; {{ T "blog_newer" }}</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+{{- with .PrevInSection }}<a class="post-nav-link post-nav-older" href="{{ .Permalink }}"><span>{{ T "blog_older" }} &rarr;</span>{{ .Title }}</a>{{ end }}
+</nav>
+
+<div class="docs-help">
+<h4>{{ T "blog_support_title" }}</h4>
+<p>{{ T "blog_support_text" }}
+<a href="{{ site.Params.github_sponsors }}">GitHub Sponsors</a> &middot;
+<a href="{{ if eq site.Language.Lang "ru" }}{{ site.Params.telegram_ru }}{{ else }}{{ site.Params.telegram_en }}{{ end }}">Telegram</a> &middot;
+<a href="{{ .Parent.Permalink }}">{{ T "blog_all_posts" }}</a></p>
+</div>
+</article>
+{{ end }}

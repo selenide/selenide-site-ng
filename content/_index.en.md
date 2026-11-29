@@ -63,7 +63,7 @@ void userCanLogin() {
 <img src="/img/users/cisco.svg" alt="Cisco">
 <img src="/img/users/deutsche-post.svg" alt="Deutsche Post">
 </div>
-<a class="link-arrow" href="https://selenide.org/users.html">See who uses Selenide &rarr;</a>
+<a class="link-arrow" href="{{< ref "users" >}}">See who uses Selenide &rarr;</a>
 </section>
 
 <section class="section bottom-reveal">
@@ -177,6 +177,8 @@ The same powers as plain shell commands. Cheaper on tokens, and it hands back re
 <p class="testimonials-author text-right text-gray-chateau">Alexandr Sedyh<br>Quality control department, Infotech Group</p>
 </div>
 </div>
+</div>
+<p class="mt-2"><a class="link-arrow" href="{{< ref "quotes" >}}">More of what people say &rarr;</a></p>
 </div>
 </div>
 </div>

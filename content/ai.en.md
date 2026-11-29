@@ -1,4 +1,5 @@
 ---
+url: ai.html
 title: AI & Agents
 description: "Selenide MCP and Selenide CLI give AI agents (Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI) a real browser with smart waits, and turn what they do into clean Selenide Java tests."
 menu:
@@ -69,6 +70,7 @@ When it's done, you get clean Java tests you can review and commit.
 npx @selenide/mcp
 ```
 
+<p><a class="link-arrow" href="{{< ref "mcp" >}}">Selenide MCP docs &rarr;</a></p>
 </div>
 <div class="tool-card">
 <p class="tool-badge">Selenide CLI</p>
@@ -85,6 +87,7 @@ npx @selenide/mcp
 npm install -g @selenide/cli
 ```
 
+<p><a class="link-arrow" href="{{< ref "cli" >}}">Selenide CLI docs &rarr;</a></p>
 </div>
 </div>
 </div>

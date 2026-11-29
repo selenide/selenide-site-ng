@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="hero hero-page hero-docs">
+<div class="container">
+{{- with .Params.eyebrow }}<p class="eyebrow eyebrow-light">{{ . }}</p>{{ end }}
+<h1 class="hero-header">{{ .Params.header | default .Title }}</h1>
+{{- with .Description }}<p class="hero-lead">{{ . }}</p>{{ end }}
+</div>
+</div>
+<article class="docs-content blog-content">
+{{ .Content }}
+</article>
+{{ end }}

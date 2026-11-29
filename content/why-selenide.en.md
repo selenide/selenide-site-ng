@@ -1,4 +1,5 @@
 ---
+url: why-selenide.html
 title: Why Selenide
 description: "Why teams choose Selenide over plain Selenium WebDriver: automatic waiting, concise API, self-explaining failures, page objects without ceremony, mobile, proxy, clouds and AI agents."
 menu:
