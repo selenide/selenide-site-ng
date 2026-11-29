@@ -5904,6 +5904,7 @@ code {
 /* ---------- Blog ---------- */
 .hero-post .eyebrow a { color: inherit; text-decoration: none; }
 .hero-post .eyebrow a:hover { text-decoration: underline; }
+.hero-post .hero-header { max-width: none; }
 .hero-post .hero-lead { font-size: 1.1rem; }
 
 .blog-content { margin: 0 auto; padding: 2.5rem 0 4rem; max-width: 46rem; }
