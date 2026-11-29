@@ -1,8 +1,4 @@
 public
 resources
 .hugo_build.lock
-
-# stale Jekyll build artifacts, safe to delete manually
-_site
-.sass-cache
-build
+.claude
