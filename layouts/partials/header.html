@@ -14,7 +14,7 @@
 						<ul class="header_menu-list">
 							{{- range . -}}
 								<li class="header_menu-item">
-									<a href="{{ with .Page }}{{ .Permalink }}{{ else }}{{ .URL | absURL }}{{ end }}" class="header_menu-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a>
+									<a href="{{ with .Page }}{{ .Permalink }}{{ else }}{{ .URL | absURL }}{{ end }}" class="header_menu-link{{ if or ($.IsMenuCurrent "main" .) (and .Page .Page.IsSection (or (.Page.IsAncestor $) (eq $.Type .Page.Section))) }} active{{ end }}">{{ .Name }}</a>
 								</li>
 							{{- end -}}
 						</ul>
