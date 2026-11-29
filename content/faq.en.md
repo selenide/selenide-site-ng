@@ -189,6 +189,18 @@ No. For sure. Selenide will always be free.
 
 If Selenide saves your team time, you can [support it on GitHub Sponsors]({{< param "github_sponsors" >}}).
 
+## About this site
+
+### Why is selenide.org in two languages? {#two-languages}
+
+Because Russian here is a language, not a country.
+
+Selenide was created by Andrei Solntsev, a software developer from Estonia whose native language is Russian.
+It's easier for him to write in his native language first and then translate into English.
+The Russian version also serves the many Russian-speaking developers around the world: in Estonia, Latvia, Ukraine, Kazakhstan, Israel, Germany and beyond.
+
+Both versions have the same content, so pick whichever you prefer.
+
 ## Nice to read
 
 * Setting up Gradle, JUnit 5, Allure and Selenide: read the [post](https://medium.com/@rosolko/simple-allure-2-configuration-for-gradle-8cd3810658dd) on Medium, grab the code from [GitHub](https://github.com/rosolko/allure-gradle-configuration)
