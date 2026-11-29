@@ -28,13 +28,13 @@
 				<div class="lang_switch-wrapper">
 					<div class="lang_switch">
 						<div class="lang_switch-current">
-							<img class="lang_switch-image" src="/img/flag-{{ .Language.Lang }}.svg" title="{{ .Language.Lang }}" alt="{{ .Language.Lang }}">
+							<span class="lang_switch-code" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</span>
 						</div>
 						<div class="lang_switch-dropdown">
 							{{- range .AllTranslations -}}
 								{{- if ne .Language.Lang $.Language.Lang -}}
 									<a class="lang_switch-dropdown-item" href="{{ .Permalink }}">
-										<img class="lang_switch-image" src="/img/flag-{{ .Language.Lang }}.svg" title="{{ .Language.Lang }}" alt="{{ .Language.Lang }}">
+										<span class="lang_switch-code" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</span>
 									</a>
 								{{- end -}}
 							{{- end -}}

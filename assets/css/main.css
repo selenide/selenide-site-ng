@@ -4800,9 +4800,19 @@ button.bg-dark:focus {
     margin-left: 2rem;
   }
 }
-.lang_switch-image {
-  vertical-align: middle;
+.lang_switch-code {
+  display: block;
+  color: #8a8f96;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  transition: color 0.3s linear;
+  line-height: 1.6;
+  text-decoration: none;
 }
+.lang_switch-dropdown-item { display: block; text-align: center; text-decoration: none; }
+.lang_switch:hover .lang_switch-current .lang_switch-code { color: #ffffff; }
+.lang_switch-dropdown-item:hover .lang_switch-code { color: var(--c-purple); }
 .lang_switch-current {
   display: flex;
   flex-direction: row;
