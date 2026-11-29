@@ -1,5 +1,7 @@
 ---
 slug: "how-to-start-writing-ui-tests"
+# EN and RU versions have different dates, so link them explicitly
+translationKey: "how-to-start-writing-ui-tests"
 date: 2014-09-25
 title: "Как начать писать UI тесты за 10 минут"
 description: ""

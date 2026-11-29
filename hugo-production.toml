@@ -1,0 +1,19 @@
+# Production overlay: each language at the root of its own domain (Hugo "multihost" mode).
+#   hugo --minify --config hugo.toml,hugo-production.toml
+# writes public/en/ (https://selenide.org) and public/ru/ (https://ru.selenide.org).
+defaultContentLanguageInSubdir = false
+# Each domain is served from its root, so keep root-relative URLs as they are.
+relativeURLs = false
+
+# static/404.html is the root fallback for the single-host preview; in production each
+# domain gets its own localized 404.html from layouts/404.html instead.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+  files = ["! 404.html"]
+
+[languages]
+  [languages.en]
+    baseURL = "https://selenide.org/"
+  [languages.ru]
+    baseURL = "https://ru.selenide.org/"

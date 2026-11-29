@@ -11,7 +11,10 @@
   {{ end }}
 
   {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- /* Root-relative path without the baseURL subpath: relativeURLs then makes it page-relative,
+         so each domain of the production (multihost) build loads its own copy of the CSS. */}}
+  {{- $cssPath := strings.TrimPrefix "/" (strings.TrimPrefix (urls.Parse site.BaseURL).Path $css.RelPermalink) }}
+  <link rel="stylesheet" href="/{{ $cssPath }}" integrity="{{ $css.Data.Integrity }}">
 
   {{- if and (eq hugo.Environment "production") .Site.Params.google_analytics -}}
     {{- partial "google-analytics.html" . -}}

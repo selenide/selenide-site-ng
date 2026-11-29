@@ -7,6 +7,7 @@ title = "Selenide"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
 disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
 
 [taxonomies]
 
@@ -26,10 +27,12 @@ disableKinds = ["taxonomy", "term"]
     label = "English"
     locale = "en-US"
     weight = 1
+    contentDir = "content/en"
   [languages.ru]
     label = "Русский"
     locale = "ru-RU"
     weight = 2
+    contentDir = "content/ru"
 
 [markup]
   [markup.highlight]
