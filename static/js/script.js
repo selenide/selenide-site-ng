@@ -180,3 +180,34 @@ if($('#js_hero_bg').length){
 }
 
 })(jQuery);
+/* Blog post header: keep it visible as a compact bar once the reader starts scrolling.
+   The hero keeps its full height in the flow, so the text below doesn't jump. */
+(function() {
+	var hero = document.querySelector('.hero-post');
+	if (!hero) return;
+	var compact = false;
+
+	function setCompact(value) {
+		if (value === compact) return;
+		compact = value;
+		if (value) {
+			hero.style.height = hero.offsetHeight + 'px';
+			hero.classList.add('is-compact');
+		} else {
+			hero.classList.remove('is-compact');
+			hero.style.height = '';
+		}
+	}
+
+	function update() {
+		setCompact(window.scrollY > 40);
+	}
+
+	window.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', function() {
+		if (!compact) return;
+		setCompact(false);
+		update();
+	});
+	update();
+})();

@@ -1,9 +1,11 @@
 {{ define "main" }}
 <div class="hero hero-page hero-docs hero-post">
+<div class="hero-post-bar">
 <div class="container">
 <p class="eyebrow eyebrow-light"><a href="{{ .Parent.Permalink }}">{{ T "blog_label" }}</a> &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
 <h1 class="hero-header">{{ .Title }}</h1>
 {{- with .Params.headerText }}<p class="hero-lead">{{ . | safeHTML }}</p>{{ end }}
+</div>
 </div>
 </div>
 

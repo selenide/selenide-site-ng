@@ -6039,3 +6039,31 @@ code {
 }
 .blog-content blockquote p { font-size: inherit; margin: 0.4rem 0; }
 .blog-content blockquote code { font-style: normal; background: rgba(255, 255, 255, 0.7); }
+
+/* Post header: shrinks to a bar glued under the site header while scrolling (see script.js) */
+.hero-post.is-compact .hero-post-bar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  background-color: #29282b;
+  padding: 0.55rem 0 0.65rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  animation: hero-post-bar-in 0.2s ease-out;
+}
+.hero-post.is-compact .eyebrow { font-size: 0.66rem; margin-bottom: 0.15rem; }
+.hero-post.is-compact .hero-header,
+.hero-post.is-compact .hero-lead {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: none;
+}
+.hero-post.is-compact .hero-header { font-size: 1.15rem; line-height: 1.3; margin-bottom: 0; }
+.hero-post.is-compact .hero-lead { font-size: 0.85rem; line-height: 1.4; margin: 0.1rem 0 0; }
+@keyframes hero-post-bar-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.blog-content [id] { scroll-margin-top: 150px; }
