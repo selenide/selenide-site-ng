@@ -45,15 +45,9 @@ other = "Blog"
 [blog_rss]
 other = "Subscribe via RSS"
 [blog_newer]
-other = "Newer"
+other = "Next"
 [blog_older]
-other = "Older"
-[blog_support_title]
-other = "Like Selenide?"
-[blog_support_text]
-other = "Support it, and follow the news:"
-[blog_all_posts]
-other = "All posts"
+other = "Previous"
 [users_eyebrow]
 other = "Users"
 [users_all]

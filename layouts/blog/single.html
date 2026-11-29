@@ -11,16 +11,9 @@
 {{ .Content }}
 
 <nav class="post-nav">
-{{- with .NextInSection }}<a class="post-nav-link" href="{{ .Permalink }}"><span>&larr; {{ T "blog_newer" }}</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-{{- with .PrevInSection }}<a class="post-nav-link post-nav-older" href="{{ .Permalink }}"><span>{{ T "blog_older" }} &rarr;</span>{{ .Title }}</a>{{ end }}
+{{- with .PrevInSection }}<a class="post-nav-link" href="{{ .Permalink }}"><span>&larr; {{ T "blog_older" }}</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+{{- with .NextInSection }}<a class="post-nav-link post-nav-newer" href="{{ .Permalink }}"><span>{{ T "blog_newer" }} &rarr;</span>{{ .Title }}</a>{{ end }}
 </nav>
 
-<div class="docs-help">
-<h4>{{ T "blog_support_title" }}</h4>
-<p>{{ T "blog_support_text" }}
-<a href="{{ site.Params.github_sponsors }}">GitHub Sponsors</a> &middot;
-<a href="{{ if eq site.Language.Lang "ru" }}{{ site.Params.telegram_ru }}{{ else }}{{ site.Params.telegram_en }}{{ end }}">Telegram</a> &middot;
-<a href="{{ .Parent.Permalink }}">{{ T "blog_all_posts" }}</a></p>
-</div>
 </article>
 {{ end }}

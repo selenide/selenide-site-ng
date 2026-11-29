@@ -45,15 +45,9 @@ other = "Блог"
 [blog_rss]
 other = "Подписаться через RSS"
 [blog_newer]
-other = "Новее"
+other = "Следующий"
 [blog_older]
-other = "Старше"
-[blog_support_title]
-other = "Нравится Selenide?"
-[blog_support_text]
-other = "Поддержите проект и следите за новостями:"
-[blog_all_posts]
-other = "Все посты"
+other = "Предыдущий"
 [users_eyebrow]
 other = "Пользователи"
 [users_all]

@@ -5946,7 +5946,7 @@ code {
 }
 .post-nav-link:hover { border-color: var(--c-purple); }
 .post-nav-link span { display: block; font-size: 0.8rem; font-weight: 500; color: var(--c-muted); margin-bottom: 0.25rem; }
-.post-nav-older { text-align: right; }
+.post-nav-newer { text-align: right; }
 
 /* Blog index */
 .blog-list { max-width: 52rem; margin: 0 auto; padding: 2.5rem 0 4rem; }
@@ -6012,3 +6012,30 @@ code {
 @media screen and (min-width: 768px) {
   .header .row { flex-wrap: nowrap; }
 }
+
+/* Blog posts and prose pages: quotes stand out as a tinted card (the old site had a coloured box too) */
+.blog-content blockquote {
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.5rem 1.1rem 3rem;
+  background: #f4f0ff;
+  border-left: 4px solid var(--c-purple);
+  border-radius: 0 14px 14px 0;
+  color: var(--c-ink);
+  font-style: italic;
+  font-size: 1.08rem;
+}
+.blog-content blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.8rem;
+  top: 0.35rem;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--c-purple);
+  opacity: 0.6;
+}
+.blog-content blockquote p { font-size: inherit; margin: 0.4rem 0; }
+.blog-content blockquote code { font-style: normal; background: rgba(255, 255, 255, 0.7); }
