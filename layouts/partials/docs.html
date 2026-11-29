@@ -1,0 +1,100 @@
+{{- /* Docs page shell: compact hero, sidebar navigation, content, help box. Used by layouts/documentation/{list,single}.html */ -}}
+{{- $cur := . -}}
+{{- $docs := site.GetPage "/documentation" -}}
+<div class="hero hero-page hero-docs">
+<div class="container">
+<p class="eyebrow eyebrow-light">{{ .Params.eyebrow | default (T "docs_eyebrow") }}</p>
+<h1 class="hero-header">{{ .Params.header | default .Title }}</h1>
+{{- with .Description }}<p class="hero-lead">{{ . }}</p>{{ end }}
+</div>
+</div>
+
+<div class="docs">
+<aside class="docs-aside" aria-label="{{ T "docs_menu" }}">
+<details class="docs-nav-details" open>
+<summary class="docs-nav-summary">{{ T "docs_menu" }}: <strong>{{ .LinkTitle }}</strong></summary>
+<div class="docs-nav">
+
+{{- define "partials/docs-link.html" -}}
+<li><a href="{{ .p.Permalink }}"{{ if eq .p.Permalink .cur.Permalink }} class="is-active" aria-current="page"{{ end }}>{{ .p.LinkTitle }}</a></li>
+{{- end -}}
+
+{{- with $docs }}
+<div class="docs-nav-group">
+<p class="docs-nav-title">{{ T "docs_guide" }}</p>
+<ul>
+{{ partial "docs-link.html" (dict "p" . "cur" $cur) }}
+{{- range where .RegularPages.ByWeight "Params.group" "guide" }}
+{{ partial "docs-link.html" (dict "p" . "cur" $cur) }}
+{{- end }}
+</ul>
+</div>
+{{- with where .RegularPages.ByWeight "Params.group" "ai" }}
+<div class="docs-nav-group">
+<p class="docs-nav-title">{{ T "docs_ai" }}</p>
+<ul>
+{{- range . }}
+{{ partial "docs-link.html" (dict "p" . "cur" $cur) }}
+{{- end }}
+</ul>
+</div>
+{{- end }}
+{{- end }}
+
+<div class="docs-nav-group">
+<p class="docs-nav-title">{{ T "docs_reference" }}</p>
+<ul>
+{{- with site.GetPage "/faq" }}
+{{ partial "docs-link.html" (dict "p" . "cur" $cur) }}
+{{- end }}
+<li><a class="external" href="https://selenide.org/javadoc/current/">Javadoc</a></li>
+<li><a class="external" href="https://github.com/selenide/selenide/blob/main/CHANGELOG.md">{{ T "docs_changelog" }}</a></li>
+<li><a class="external" href="https://github.com/selenide/selenide/wiki">Wiki</a></li>
+<li><a class="external" href="https://deepwiki.com/selenide/selenide">DeepWiki</a></li>
+</ul>
+</div>
+
+<div class="docs-nav-group">
+<p class="docs-nav-title">{{ T "docs_resources" }}</p>
+<ul>
+<li><a class="external" href="https://prezi.com/d18jggopjyaj/selenide-shorten-your-code/">Shorten your code!</a></li>
+<li><a class="external" href="https://www.methodsandtools.com/tools/selenide.php">Methods &amp; Tools</a></li>
+{{- if eq site.Language.Lang "ru" }}
+<li><a class="external" href="https://habrahabr.ru/post/143269/">Хабр</a></li>
+{{- end }}
+</ul>
+</div>
+
+<div class="docs-nav-group">
+<p class="docs-nav-title">{{ T "docs_videos" }}</p>
+<ul>
+{{- if eq site.Language.Lang "ru" }}
+<li><a class="external" href="https://vimeo.com/106867878">UI тест за 10 минут</a></li>
+<li><a class="external" href="https://www.youtube.com/watch?v=MTHhflyh8Ck">ConfeT Q&amp;A 2013</a></li>
+<li><a class="external" href="https://seleniumcamp.com/archive/selenium-camp-2013/materials/tdd-with-selenide/">SeleniumCamp 2013</a></li>
+<li><a class="external" href="https://www.youtube.com/watch?v=zOiSo1hYjF8">Flaky tests</a></li>
+{{- else }}
+<li><a class="external" href="https://vimeo.com/107647158">UI test in 10 minutes</a></li>
+<li><a class="external" href="https://www.youtube.com/watch?v=6LW4h5y6Iw4">Selenide by Glen Smith</a></li>
+<li><a class="external" href="https://www.youtube.com/watch?v=5qiuRoUcICs&amp;t=2882s">Selenide UI tests in Java</a></li>
+<li><a class="external" href="https://www.youtube.com/watch?v=18J2_4a4Cl4">Flaky tests</a></li>
+{{- end }}
+</ul>
+</div>
+</div>
+</details>
+<script>if (window.matchMedia("(max-width: 1023px)").matches) document.querySelector(".docs-nav-details").removeAttribute("open");</script>
+</aside>
+
+<article class="docs-content">
+{{ .Content }}
+
+<div class="docs-help">
+<h4>{{ T "docs_help_title" }}</h4>
+<p>{{ T "docs_help_text" }}
+<a href="https://github.com/selenide/selenide/discussions">GitHub Discussions</a> &middot;
+<a href="{{ if eq site.Language.Lang "ru" }}{{ site.Params.telegram_ru }}{{ else }}{{ site.Params.telegram_en }}{{ end }}">Telegram</a> &middot;
+<a href="https://github.com/selenide/selenide/issues">{{ T "docs_help_issues" }}</a></p>
+</div>
+</article>
+</div>

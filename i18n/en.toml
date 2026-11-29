@@ -1,0 +1,42 @@
+[footer_tagline]
+other = "Concise UI tests in Java. Stable by design, friendly to AI agents."
+[footer_product]
+other = "Product"
+[footer_community]
+other = "Community"
+[footer_support]
+other = "Support Selenide"
+[footer_sponsor]
+other = "Become a sponsor"
+[footer_sponsor_text]
+other = "Selenide is free and MIT-licensed. Sponsorship keeps it that way."
+[footer_users]
+other = "Who uses Selenide"
+[footer_license]
+other = "MIT License"
+[footer_maintained]
+other = "Maintained by"
+[footer_contributors]
+other = "contributors"
+[docs_eyebrow]
+other = "Docs"
+[docs_menu]
+other = "Documentation menu"
+[docs_guide]
+other = "Guide"
+[docs_ai]
+other = "AI & agents"
+[docs_reference]
+other = "Reference"
+[docs_changelog]
+other = "Changelog"
+[docs_resources]
+other = "Articles"
+[docs_videos]
+other = "Videos"
+[docs_help_title]
+other = "Didn't find the answer?"
+[docs_help_text]
+other = "Ask the community, we answer fast:"
+[docs_help_issues]
+other = "Report an issue"

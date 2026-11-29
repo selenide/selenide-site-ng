@@ -52,7 +52,7 @@ Selenide - это фреймворк для автоматизированног
 <h2>Нам доверяют самые инновационные компании в мире - большие и маленькие</h2>
 </div>
 <div class="col-xs-12">
-<a href="{{< ref "product" >}}" class="button button-mobile-wide">
+<a href="{{< ref "why-selenide" >}}" class="button button-mobile-wide">
 Узнай, почему
 </a>
 </div>
@@ -60,13 +60,13 @@ Selenide - это фреймворк для автоматизированног
 
 <div class="bottom-reveal row middle-xs text-center pt-2 pb-5">
 <div class="col-xs-12 col-sm-6 col-lg-3 py-3 py-md-2">
-<img class="w-75" src="/img/ubs-logo.svg">
+<img class="w-75" src="/img/users/ubs.svg">
 </div>
 <div class="col-xs-12 col-sm-6 col-lg-3 py-3 py-md-2">
-<img class="w-75" src="/img/deutche-post.svg">
+<img class="w-75" src="/img/users/deutsche-post.svg">
 </div>
 <div class="col-xs-12 col-sm-6 col-lg-3 py-3 py-md-2">
-<img class="w-75" src="/img/cisco-logo-black.svg">
+<img class="w-75" src="/img/users/cisco.svg">
 </div>
 <div class="col-xs-12 col-sm-6 col-lg-3 py-3 py-md-2">
 <img class="w-75" src="/img/alfa-bank.svg">

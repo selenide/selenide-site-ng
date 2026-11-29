@@ -1,0 +1,42 @@
+[footer_tagline]
+other = "Лаконичные UI-тесты на Java. Стабильные by design, понятные AI-агентам."
+[footer_product]
+other = "Продукт"
+[footer_community]
+other = "Сообщество"
+[footer_support]
+other = "Поддержать Selenide"
+[footer_sponsor]
+other = "Стать спонсором"
+[footer_sponsor_text]
+other = "Selenide бесплатен и распространяется по лицензии MIT. Спонсорство помогает ему таким и оставаться."
+[footer_users]
+other = "Кто использует Selenide"
+[footer_license]
+other = "Лицензия MIT"
+[footer_maintained]
+other = "Поддерживает"
+[footer_contributors]
+other = "контрибьюторы"
+[docs_eyebrow]
+other = "Документация"
+[docs_menu]
+other = "Меню документации"
+[docs_guide]
+other = "Руководство"
+[docs_ai]
+other = "AI и агенты"
+[docs_reference]
+other = "Справка"
+[docs_changelog]
+other = "Список изменений"
+[docs_resources]
+other = "Статьи"
+[docs_videos]
+other = "Видео"
+[docs_help_title]
+other = "Не нашли ответ?"
+[docs_help_text]
+other = "Спросите сообщество, мы отвечаем быстро:"
+[docs_help_issues]
+other = "Сообщить о проблеме"

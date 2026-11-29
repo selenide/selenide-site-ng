@@ -1,16 +1,44 @@
-<footer class="footer">
+{{- $ru := eq .Language.Lang "ru" -}}
+<footer class="footer site-footer">
 	<div class="container">
-		<div class="row">
-			<div class="col-xs-12">
-				<img class="footer-logo" src="/img/selenide_black_logo.svg">
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<img class="footer-logo" src="/img/selenide_black_logo.svg" alt="Selenide">
+				<p>{{ T "footer_tagline" }}</p>
+			</div>
+
+			<div>
+				<h5>{{ T "footer_product" }}</h5>
+				<ul>
+					{{- range .Site.Menus.main }}
+						<li><a href="{{ with .Page }}{{ .Permalink }}{{ else }}{{ .URL | absURL }}{{ end }}">{{ .Name }}</a></li>
+					{{- end }}
+					<li><a href="{{ if $ru }}https://ru.selenide.org/users.html{{ else }}https://selenide.org/users.html{{ end }}">{{ T "footer_users" }}</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h5>{{ T "footer_community" }}</h5>
+				<ul>
+					<li><a href="https://github.com/{{ .Site.Params.github_username }}">GitHub</a></li>
+					<li><a href="https://github.com/{{ .Site.Params.github_username }}/discussions">GitHub Discussions</a></li>
+					<li><a href="{{ if $ru }}{{ .Site.Params.telegram_ru }}{{ else }}{{ .Site.Params.telegram_en }}{{ end }}">Telegram</a></li>
+					<li><a href="https://x.com/{{ .Site.Params.twitter_username }}">X (Twitter)</a></li>
+					<li><a href="https://gitter.im/codeborne/selenide{{ if $ru }}-ru{{ end }}">Gitter</a></li>
+					<li><a href="https://groups.google.com/g/selenide{{ if $ru }}-ru{{ end }}">Google Group</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h5>{{ T "footer_support" }}</h5>
+				<p>{{ T "footer_sponsor_text" }}</p>
+				<a class="footer-sponsor" href="{{ .Site.Params.github_sponsors }}">&#9829; {{ T "footer_sponsor" }}</a>
 			</div>
 		</div>
 
-		<div class="row">
-			<p class="footer-copy col-xs-12 col-md-6 mb-3 pb-1 mt-0 mb-md-0 ">© 2011-2021 Selenide</p>
-			<div class="footer-social col-xs-12 col-md-6">
-				{{- partial "social.html" . -}}
-			</div>
+		<div class="footer-bottom">
+			<span>&copy; 2011&ndash;{{ now.Year }} Selenide &middot; <a href="https://github.com/{{ .Site.Params.github_username }}/blob/main/LICENSE">{{ T "footer_license" }}</a></span>
+			<span>{{ T "footer_maintained" }} <a href="https://github.com/asolntsev">Andrei Solntsev</a> &amp; <a href="https://github.com/selenide/selenide/graphs/contributors">{{ T "footer_contributors" }}</a></span>
 		</div>
 	</div>
 </footer>

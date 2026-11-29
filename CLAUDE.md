@@ -41,7 +41,9 @@ The site is bilingual (English/Russian) via **Hugo's native multilingual support
 ## Layout/include structure
 
 - `layouts/_default/baseof.html` is the base template: includes `partials/favicons.html` and `partials/head.html`, renders `{{ block "main" . }}`, then `partials/header.html` and `partials/footer.html`, followed by vendor JS (jQuery, particles.js, scrollreveal, slick) and `/js/script.js`.
-- `layouts/_default/single.html` and `layouts/index.html` are the plain container-wrapped templates (used directly, or as the home page template). `layouts/_default/page.html` adds an article/post-title wrapper — selected via front matter `layout: page` (used by the still-stub Contribute/Developer Guide pages).
+- `layouts/_default/single.html` and `layouts/index.html` are the plain container-wrapped templates (used directly, or as the home page template). `layouts/_default/article.html` adds an article/post-title wrapper — selected via front matter `layout: article`. (It must not be named `page.html`: since Hugo 0.146 that name is picked for every regular page by default).
+- Docs live in the `content/documentation/` section and render through `layouts/documentation/{list,single}.html` → `partials/docs.html` (compact hero, sidebar, help box). The sidebar is built from the section's pages: front matter `group: guide` or `group: ai` picks the sidebar group and `weight` the order; the section index is always first. `content/faq.*.md` sits outside the section but uses the same layout via `type: documentation`. Docs pages keep the old selenide.org URLs through `url:` front matter (e.g. `url: documentation/clouds.html`); Hugo adds the `/en/` or `/ru/` prefix in the current subdir setup. The section index sets `outputs: [html]`, because its RSS feed would otherwise overwrite `documentation.html`.
+- Tabs (`.tabs` > `.js_tabs_link` / `.js_tabs_content`) are scoped per `.tabs` group in `static/js/script.js`, so a page can have several tab sets, but tab IDs must be unique on the page.
 - `layouts/404.html` is the per-language 404 template; `static/404.html` is a hand-written root-level fallback (GitHub Pages needs a 404 at the site root, and Hugo's multilingual 404s only generate under `/en/404.html` / `/ru/404.html`).
 - `layouts/partials/` holds all the smaller reusable snippets (head, header, footer, favicons, social links, google analytics, the inline logo SVG). `layouts/shortcodes/social.html` wraps `partials/social.html` for the couple of places social links are embedded inline in content.
 - Icons come from the SVG sprite `static/img/sprite.svg` (one `<symbol id="...">` per icon, referenced as `<use xlink:href="/img/sprite.svg#github">`). It is a hand-maintained file — to add an icon, paste a new `<symbol>` into it; sizing classes `.icon` / `.icon-<id>` are in `main.css`.
@@ -52,5 +54,5 @@ The site is bilingual (English/Russian) via **Hugo's native multilingual support
 
 - `title`: required on every content page.
 - `menu.main.weight`: controls nav ordering; omit entirely for pages that shouldn't appear in the main nav (e.g. the home page).
-- `layout: page`: only set on pages that need the article/post-title wrapper instead of the plain container (`layouts/_default/page.html` vs `layouts/_default/single.html`).
+- `layout: article`: only set on pages that need the article/post-title wrapper instead of the plain container (`layouts/_default/article.html` vs `layouts/_default/single.html`).
 - No `permalink` or `lang` front matter is needed — Hugo derives both from the file's location/suffix and the multilingual config.

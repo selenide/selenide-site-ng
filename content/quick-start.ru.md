@@ -1,6 +1,6 @@
 ---
 title: Быстрый старт
-layout: page
+layout: article
 menu:
   main:
     weight: 2

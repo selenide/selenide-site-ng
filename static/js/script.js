@@ -88,12 +88,15 @@
 			, tabId = $this.attr('href');
 
 		if(!$this.hasClass(isActiveClass)){
-			$('.js_tabs_link').removeClass(isActiveClass);
+			// Scope to the enclosing tab group, so a page can hold several independent tab sets
+			let $group = $this.closest('.tabs');
+			if (!$group.length) $group = $body;
 
+			$group.find('.js_tabs_link').removeClass(isActiveClass);
 			$this.addClass(isActiveClass);
 
-			$('.js_tabs_content').removeClass(isActiveClass)
-			.end().find(tabId).addClass(isActiveClass);
+			$group.find('.js_tabs_content').removeClass(isActiveClass);
+			$(tabId).addClass(isActiveClass);
 		}
 	});
 

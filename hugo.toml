@@ -11,7 +11,11 @@ disableKinds = ["taxonomy", "term"]
 [taxonomies]
 
 [params]
-  current_version = "5.18.1"
+  current_version = "7.19.3"
+  current_version_url = "https://github.com/selenide/selenide/releases/tag/v7.19.3"
+  github_sponsors = "https://github.com/sponsors/asolntsev"
+  telegram_en = "https://t.me/selenide"
+  telegram_ru = "https://t.me/selenide_ru"
   twitter_username = "selenide"
   github_username = "selenide/selenide"
   google_analytics = ""
@@ -21,12 +25,23 @@ disableKinds = ["taxonomy", "term"]
     label = "English"
     locale = "en-US"
     weight = 1
+    # Temporary: the blog still lives on the old site until it is ported here.
+    [[languages.en.menus.main]]
+      name = "Blog"
+      url = "https://selenide.org/blog.html"
+      weight = 5
   [languages.ru]
     label = "Русский"
     locale = "ru-RU"
     weight = 2
+    [[languages.ru.menus.main]]
+      name = "Блог"
+      url = "https://ru.selenide.org/blog.html"
+      weight = 5
 
 [markup]
+  [markup.highlight]
+    style = "dracula"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
